@@ -54,12 +54,9 @@ export type Edition = {
   heroPhoto: Photo;
 };
 
-export type CarnivalEventKind = "opening" | "parade" | "finale";
-
 export type CarnivalEvent = {
   editionYear: number;
   date: IsoDate;
-  kind: CarnivalEventKind;
   title: string;
   note: string | null;
   time: TimeRange;

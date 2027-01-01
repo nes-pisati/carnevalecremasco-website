@@ -2,18 +2,11 @@ import Link from "next/link";
 import { BulletList } from "@/components/BulletList/BulletList";
 import { Fact, FactList } from "@/components/FactList/FactList";
 import { fillClass, type AccentColor } from "@/components/fills";
-import { Pill } from "@/components/Pill/Pill";
 import { Tag } from "@/components/Tag/Tag";
 import { capitalize, formatDayOfMonth, formatMonthYear, formatTimeRange, formatWeekday } from "@/lib/format";
 import { eventAnchor } from "@/lib/wp/events";
-import type { CarnivalEvent, CarnivalEventKind } from "@/lib/wp/types";
+import type { CarnivalEvent } from "@/lib/wp/types";
 import styles from "./DayCard.module.css";
-
-const KIND_LABELS: Record<CarnivalEventKind, string> = {
-  opening: "Festa d’apertura",
-  parade: "Corso mascherato",
-  finale: "Gran finale",
-};
 
 type DayCardProps = {
   event: CarnivalEvent;
@@ -33,7 +26,6 @@ export function DayCard({ event, color, ticketsHref }: DayCardProps) {
           <span className={styles.number}>{formatDayOfMonth(event.date)}</span>
           <span className={styles.month}>{formatMonthYear(event.date)}</span>
         </time>
-        <Pill>{KIND_LABELS[event.kind]}</Pill>
       </div>
       <div className={styles.body}>
         <h2 id={titleId} className={styles.title}>

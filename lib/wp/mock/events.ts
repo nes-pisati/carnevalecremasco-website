@@ -18,7 +18,6 @@ export const eventsMock: CarnivalEvent[] = [
   {
     editionYear: 2027,
     date: "2027-01-24",
-    kind: "opening",
     title: "Aspettando il Carnevale",
     note: null,
     time: { start: "15:00", end: "18:00" },
@@ -30,7 +29,6 @@ export const eventsMock: CarnivalEvent[] = [
   {
     editionYear: 2027,
     date: "2027-01-31",
-    kind: "parade",
     title: "1° corso mascherato",
     note: null,
     time: { start: "14:30", end: null },
@@ -42,7 +40,6 @@ export const eventsMock: CarnivalEvent[] = [
   {
     editionYear: 2027,
     date: "2027-02-07",
-    kind: "parade",
     title: "2° corso mascherato",
     note: null,
     time: { start: "14:30", end: null },
@@ -54,7 +51,6 @@ export const eventsMock: CarnivalEvent[] = [
   {
     editionYear: 2027,
     date: "2027-02-14",
-    kind: "finale",
     title: "3° corso mascherato e premiazione",
     note: null,
     time: { start: "14:30", end: null },
