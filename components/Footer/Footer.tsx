@@ -68,9 +68,6 @@ export async function Footer() {
         <Link className={styles.legalLink} href={routes.cookiePolicy}>
           Cookie Policy
         </Link>
-        <button type="button" className={styles.legalButton}>
-          Preferenze cookie
-        </button>
       </div>
     </footer>
   );

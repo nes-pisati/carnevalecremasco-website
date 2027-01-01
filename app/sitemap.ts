@@ -11,6 +11,7 @@ const pagePaths = [
   routes.foto,
   routes.news,
   routes.contatti,
+  routes.privacy,
 ];
 
 export const dynamic = "force-static";

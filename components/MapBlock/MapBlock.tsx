@@ -11,10 +11,9 @@ export function MapBlock({ mapsUrl }: MapBlockProps) {
     <div className={`${styles.map} ${styles.offMap}`}>
       <div className={styles.off}>
         <div className={styles.offCard}>
-          <Label>Mappa disattivata</Label>
+          <Label>Mappa</Label>
           <p className={styles.offText}>
-            Per vedere la mappa di Google serve il consenso ai cookie di terze parti. Puoi aprirla direttamente su
-            Google Maps.
+            Apri il punto della sfilata su Google Maps per vedere la mappa e calcolare il percorso.
           </p>
           <div className={styles.actions}>
             <Button href={mapsUrl} icon="ext">

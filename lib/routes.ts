@@ -1,3 +1,8 @@
+export const privacySections = {
+  privacy: "privacy",
+  cookie: "cookie",
+} as const;
+
 export const routes = {
   home: "/",
   programma: "/programma/",
@@ -8,7 +13,7 @@ export const routes = {
   news: "/news/",
   contatti: "/contatti/",
   privacy: "/privacy/",
-  cookiePolicy: "/privacy/#cookie",
+  cookiePolicy: `/privacy/#${privacySections.cookie}`,
 } as const;
 
 export const newsArticlePath = `${routes.news}articolo/`;

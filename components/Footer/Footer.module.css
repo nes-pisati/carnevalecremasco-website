@@ -105,25 +105,15 @@
   flex-basis: 100%;
 }
 
-.legalLink,
-.legalButton {
+.legalLink {
   display: inline-flex;
   align-items: center;
   min-height: var(--footer-link-height);
   color: var(--on-dark-meta);
 }
 
-.legalLink:hover,
-.legalButton:hover {
+.legalLink:hover {
   color: var(--on-dark);
-}
-
-.legalButton {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: inherit;
-  text-decoration: underline;
 }
 
 .footer :focus-visible {
