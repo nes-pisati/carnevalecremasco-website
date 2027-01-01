@@ -1,8 +1,8 @@
 const PAGE_SIZE = "100";
 
 export async function fetchAll<T>(endpoint: string): Promise<T[]> {
-  const baseUrl = process.env.WP_API_URL;
-  if (!baseUrl) throw new Error("WP_API_URL non configurata");
+  const baseUrl = process.env.NEXT_PUBLIC_WP_API_URL;
+  if (!baseUrl) throw new Error("NEXT_PUBLIC_WP_API_URL non configurata");
 
   const items: T[] = [];
   let page = 1;

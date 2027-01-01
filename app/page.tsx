@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Accent } from "@/components/Accent/Accent";
-import { Band } from "@/components/Band/Band";
 import { Button } from "@/components/Button/Button";
 import { CarroScroller } from "@/components/CarroCard/CarroCard";
 import { DateRibbon } from "@/components/DateRibbon/DateRibbon";
 import { FeaturePanel, StatGrid } from "@/components/FeaturePanel/FeaturePanel";
 import { Hero } from "@/components/Hero/Hero";
+import { HomeNews } from "@/components/HomeNews/HomeNews";
+import { HomePhotos } from "@/components/HomePhotos/HomePhotos";
 import { InfoCardGrid } from "@/components/InfoCard/InfoCard";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
-import { NewsGrid } from "@/components/NewsCard/NewsCard";
-import { PhotoBento } from "@/components/PhotoBento/PhotoBento";
 import { Pill } from "@/components/Pill/Pill";
 import { Section } from "@/components/Section/Section";
 import { SectionHeader } from "@/components/SectionHeader/SectionHeader";
@@ -24,13 +23,10 @@ import { visitInfoCards } from "@/lib/visitInfo";
 import { getCurrentEdition } from "@/lib/wp/editions";
 import { getEvents } from "@/lib/wp/events";
 import { getFloats, getLatestRankedEditionYear } from "@/lib/wp/floats";
-import { getGallery } from "@/lib/wp/galleries";
-import { getLatestNews } from "@/lib/wp/news";
 import { getPartners } from "@/lib/wp/partners";
 import { getSiteSettings } from "@/lib/wp/site";
 
 const HOME_FLOATS_COUNT = 5;
-const HOME_NEWS_COUNT = 3;
 
 export async function generateMetadata(): Promise<Metadata> {
   const edition = await getCurrentEdition();
@@ -50,9 +46,6 @@ export default async function Home() {
   const period = formatMonthsSpan(events.map((event) => event.date));
   const rankedYear = await getLatestRankedEditionYear();
   const floats = rankedYear === null ? [] : (await getFloats(rankedYear)).slice(0, HOME_FLOATS_COUNT);
-  const gallery = await getGallery();
-  const bentoPhotos = gallery?.featured ?? [];
-  const news = await getLatestNews(HOME_NEWS_COUNT);
   const partners = await getPartners();
   const site = await getSiteSettings();
 
@@ -125,29 +118,9 @@ export default async function Home() {
         </Section>
       )}
 
-      {bentoPhotos.length > 0 && (
-        <Band aria-labelledby="foto-title">
-          <SectionHeader
-            titleId="foto-title"
-            title="Foto"
-            subtitle="Le domeniche di festa in piazza"
-            link={{ href: routes.foto, label: "Tutte le foto" }}
-            tone="dark"
-          />
-          <PhotoBento photos={bentoPhotos} />
-        </Band>
-      )}
+      <HomePhotos />
 
-      {news.length > 0 && (
-        <Section aria-labelledby="news-title">
-          <SectionHeader
-            titleId="news-title"
-            title="Ultime news"
-            link={{ href: routes.news, label: "Tutte le news" }}
-          />
-          <NewsGrid articles={news} />
-        </Section>
-      )}
+      <HomeNews />
 
       {partners.length > 0 && (
         <Section aria-roledescription="carosello" aria-label="Sponsor">

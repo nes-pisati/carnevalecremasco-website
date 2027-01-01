@@ -11,8 +11,12 @@ export const routes = {
   cookiePolicy: "/privacy/#cookie",
 } as const;
 
+export const newsArticlePath = `${routes.news}articolo/`;
+
+export const NEWS_ARTICLE_PARAM = "slug";
+
 export function newsArticleRoute(slug: string): string {
-  return `${routes.news}${slug}/`;
+  return `${newsArticlePath}?${NEWS_ARTICLE_PARAM}=${encodeURIComponent(slug)}`;
 }
 
 export const fotoSections = {

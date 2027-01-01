@@ -1,0 +1,7 @@
+.loading {
+  padding-block: var(--space-48);
+  color: var(--text-muted);
+  font-size: var(--text-copy-size);
+  line-height: var(--text-copy-leading);
+  text-align: center;
+}

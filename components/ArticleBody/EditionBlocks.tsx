@@ -1,7 +1,11 @@
+"use client";
+
+import { useCallback } from "react";
 import { CarroGrid } from "@/components/CarroCard/CarroCard";
 import { Section } from "@/components/Section/Section";
 import { SectionHeader } from "@/components/SectionHeader/SectionHeader";
 import { getFloats } from "@/lib/wp/floats";
+import { useWpData } from "@/lib/wp/useWpData";
 import styles from "./EditionBlocks.module.css";
 
 type EditionBlockProps = {
@@ -12,9 +16,10 @@ function floatRankingAnchor(editionYear: number): string {
   return `classifica-${editionYear}`;
 }
 
-export async function FloatRankingBlock({ editionYear }: EditionBlockProps) {
-  const floats = await getFloats(editionYear);
-  if (floats.length === 0) return null;
+export function FloatRankingBlock({ editionYear }: EditionBlockProps) {
+  const loadFloats = useCallback(() => getFloats(editionYear), [editionYear]);
+  const floats = useWpData(loadFloats);
+  if (floats.status !== "ready" || floats.data.length === 0) return null;
 
   const anchor = floatRankingAnchor(editionYear);
   const titleId = `${anchor}-title`;
@@ -26,7 +31,7 @@ export async function FloatRankingBlock({ editionYear }: EditionBlockProps) {
         title="Classifica dei carri"
         subtitle="Tutti i carri in gara, con i voti della giuria popolare"
       />
-      <CarroGrid floats={floats} />
+      <CarroGrid floats={floats.data} />
     </Section>
   );
 }

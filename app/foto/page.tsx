@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Gallery } from "@/components/Gallery/Gallery";
+import { FotoGallery } from "@/components/FotoGallery/FotoGallery";
 import { InviteBox } from "@/components/InviteBox/InviteBox";
 import { PageHead } from "@/components/PageHead/PageHead";
 import { Section } from "@/components/Section/Section";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { fotoSections, routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { getGallery } from "@/lib/wp/galleries";
 import { getSiteSettings } from "@/lib/wp/site";
 import styles from "./page.module.css";
 
@@ -20,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function FotoPage() {
-  const [gallery, site] = await Promise.all([getGallery(), getSiteSettings()]);
+  const site = await getSiteSettings();
 
   return (
     <>
@@ -30,18 +29,7 @@ export default async function FotoPage() {
         lead="Le immagini più belle delle sfilate: carri, maschere, bande e il pubblico delle domeniche di Carnevale."
       />
 
-      {gallery && gallery.photos.length > 0 && (
-        <Section id={fotoSections.foto} aria-labelledby="foto-title" className={styles.gallery}>
-          <Gallery
-            titleId="foto-title"
-            title="Foto"
-            subtitle="Tocca una foto per aprirla a tutto schermo"
-            photos={gallery.photos}
-            credit={gallery.credit}
-            pageSize={GALLERY_PAGE_SIZE}
-          />
-        </Section>
-      )}
+      <FotoGallery pageSize={GALLERY_PAGE_SIZE} className={styles.gallery} />
 
       <Section id={fotoSections.seguici} end>
         <InviteBox

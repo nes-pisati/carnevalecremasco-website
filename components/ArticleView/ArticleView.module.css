@@ -1,0 +1,7 @@
+.lastSection {
+  padding-bottom: var(--section-end-space);
+}
+
+.status {
+  padding-block: var(--space-48) var(--section-end-space);
+}
