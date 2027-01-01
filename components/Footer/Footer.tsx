@@ -59,7 +59,7 @@ export async function Footer() {
       </div>
 
       <div className={styles.legal}>
-        <span>
+        <span className={styles.copyright}>
           © {year} {site.organizationName}
         </span>
         <Link className={styles.legalLink} href={routes.privacy}>

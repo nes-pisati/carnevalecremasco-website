@@ -31,10 +31,8 @@ export function SponsorSlider({ label, items }: SponsorSliderProps) {
   const reducedMotion = usePrefersReducedMotion();
   const [page, setPage] = useState(0);
   const [pageCount, setPageCount] = useState(1);
-  const [pausedByUser, setPausedByUser] = useState<boolean | null>(null);
   const [interacting, setInteracting] = useState(false);
 
-  const paused = pausedByUser ?? reducedMotion;
   const scrollable = pageCount > 1;
 
   useEffect(() => {
@@ -58,10 +56,10 @@ export function SponsorSlider({ label, items }: SponsorSliderProps) {
   );
 
   useEffect(() => {
-    if (paused || interacting || !scrollable) return;
+    if (reducedMotion || interacting || !scrollable) return;
     const timer = window.setInterval(() => goTo(page + 1), AUTOPLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [paused, interacting, scrollable, page, goTo]);
+  }, [reducedMotion, interacting, scrollable, page, goTo]);
 
   function handleScroll() {
     const track = trackRef.current;
@@ -100,15 +98,6 @@ export function SponsorSlider({ label, items }: SponsorSliderProps) {
             onClick={() => goTo(page + 1)}
           >
             <Icon name="right" size={20} />
-          </button>
-          <button
-            type="button"
-            className={styles.control}
-            aria-label={paused ? "Riprendi lo scorrimento" : "Metti in pausa lo scorrimento"}
-            disabled={!scrollable}
-            onClick={() => setPausedByUser(!paused)}
-          >
-            <Icon name={paused ? "play" : "pause"} size={18} />
           </button>
         </div>
       </div>

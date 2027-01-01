@@ -49,8 +49,6 @@
   font-weight: var(--weight-extrabold);
   line-height: var(--text-heading-page-leading);
   letter-spacing: var(--text-heading-page-tracking);
-  overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 .lead {
@@ -71,10 +69,6 @@
 }
 
 @media (min-width: 901px) {
-  .title {
-    hyphens: manual;
-  }
-
   .art {
     position: absolute;
     top: var(--pagehead-art-top);

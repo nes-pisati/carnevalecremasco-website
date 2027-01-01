@@ -1,4 +1,4 @@
-import { filledIcons, iconPaths, type IconName } from "./icons";
+import { iconPaths, type IconName } from "./icons";
 
 type IconProps = {
   name: IconName;
@@ -7,7 +7,6 @@ type IconProps = {
 };
 
 export function Icon({ name, size = 24, className }: IconProps) {
-  const filled = filledIcons.has(name);
   return (
     <svg
       aria-hidden="true"
@@ -16,9 +15,9 @@ export function Icon({ name, size = 24, className }: IconProps) {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill={filled ? "currentColor" : "none"}
-      stroke={filled ? undefined : "currentColor"}
-      strokeWidth={filled ? undefined : 2.2}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
       strokeLinecap="round"
       strokeLinejoin="round"
     >

@@ -13,8 +13,6 @@
   font-weight: var(--weight-extrabold);
   line-height: var(--text-heading-section-leading);
   letter-spacing: var(--text-heading-section-tracking);
-  overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 .subtitle {
@@ -34,9 +32,5 @@
 @media (min-width: 901px) {
   .header {
     align-items: flex-end;
-  }
-
-  .title {
-    hyphens: manual;
   }
 }

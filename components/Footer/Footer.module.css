@@ -101,6 +101,10 @@
   line-height: var(--text-tag-leading);
 }
 
+.copyright {
+  flex-basis: 100%;
+}
+
 .legalLink,
 .legalButton {
   display: inline-flex;
@@ -137,5 +141,9 @@
 
   .legal {
     gap: 0 var(--space-24);
+  }
+
+  .copyright {
+    flex-basis: auto;
   }
 }

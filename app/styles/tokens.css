@@ -192,7 +192,7 @@
   --footer-padding-top: var(--space-56);
   --footer-legal-padding-bottom: var(--space-36);
   --footer-gap: var(--space-32);
-  --footer-link-height: var(--touch-target-min);
+  --footer-link-height: var(--space-32);
   --footer-text-size: var(--text-body-sm-size);
 
   --text-subtitle-size: 1rem;
@@ -233,7 +233,7 @@
   --date-padding-inline: 0;
 
   --info-grid-gap: var(--space-14);
-  --info-card-padding: var(--space-22);
+  --info-card-padding: clamp(var(--space-16), 5.4vw, var(--space-22));
   --info-card-gap: var(--space-14);
   --info-card-min-height: 176px;
 
@@ -468,7 +468,6 @@
     --footer-padding-top: var(--space-56);
     --footer-legal-padding-bottom: var(--space-28);
     --footer-gap: var(--space-40);
-    --footer-link-height: var(--space-32);
     --footer-text-size: var(--text-caption-size);
 
     --page-gutter: var(--space-32);

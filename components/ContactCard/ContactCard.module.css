@@ -22,7 +22,6 @@
   font-size: var(--text-card-title-size);
   font-weight: var(--weight-bold);
   line-height: var(--text-card-title-leading);
-  overflow-wrap: break-word;
 }
 
 .person {

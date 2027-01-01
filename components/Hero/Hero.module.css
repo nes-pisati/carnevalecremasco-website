@@ -28,7 +28,6 @@
   font-weight: var(--weight-extrabold);
   line-height: var(--text-display-hero-leading);
   letter-spacing: var(--text-display-hero-tracking);
-  overflow-wrap: break-word;
 }
 
 .lead {

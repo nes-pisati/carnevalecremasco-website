@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--step-grid-gap);
 }
 
@@ -30,8 +30,6 @@
   font-size: var(--text-info-title-size);
   font-weight: var(--weight-bold);
   line-height: var(--text-card-title-leading);
-  overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 .text {
@@ -39,12 +37,14 @@
   line-height: var(--text-body-sm-leading);
 }
 
+@media (min-width: 360px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 901px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .title {
-    hyphens: manual;
   }
 }

@@ -19,6 +19,9 @@ body {
   font-family: var(--font-sans);
   font-size: var(--text-body-size);
   line-height: var(--text-body-leading);
+  hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
   -webkit-font-smoothing: antialiased;
 }
 

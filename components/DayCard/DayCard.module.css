@@ -65,7 +65,6 @@
   font-weight: var(--weight-bold);
   line-height: var(--text-day-heading-leading);
   letter-spacing: var(--text-day-heading-tracking);
-  overflow-wrap: break-word;
 }
 
 @media (min-width: 901px) {
