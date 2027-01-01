@@ -14,7 +14,7 @@ type SectionIndexProps = {
 
 export function SectionIndex({ items, label }: SectionIndexProps) {
   return (
-    <nav aria-label={label} className={styles.index}>
+    <nav aria-label={label}>
       <ol role="list" className={styles.list}>
         {items.map((item, index) => (
           <li key={item.href}>

@@ -10,6 +10,7 @@ type ParkCardProps = ParkCardMark & {
   eyebrow: string;
   name: string;
   children: ReactNode;
+  action?: ReactNode;
 };
 
 function discClassName(color: ParkCardProps["color"]): string {
@@ -18,7 +19,7 @@ function discClassName(color: ParkCardProps["color"]): string {
   return styles.disc;
 }
 
-export function ParkCard({ color, icon, letter, eyebrow, name, children }: ParkCardProps) {
+export function ParkCard({ color, icon, letter, eyebrow, name, children, action }: ParkCardProps) {
   const cardClass = color === "raised" ? styles.raised : fillClass(color);
   return (
     <div className={`${styles.card} ${cardClass}`}>
@@ -29,6 +30,7 @@ export function ParkCard({ color, icon, letter, eyebrow, name, children }: ParkC
         <p className={styles.eyebrow}>{eyebrow}</p>
         <p className={styles.name}>{name}</p>
         <p className={styles.text}>{children}</p>
+        {action && <p className={styles.action}>{action}</p>}
       </div>
     </div>
   );

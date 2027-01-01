@@ -38,10 +38,6 @@
   line-height: 1;
 }
 
-.text a {
-  font-weight: var(--weight-bold);
-}
-
 .eyebrow {
   font-size: var(--text-tag-size);
   font-weight: var(--weight-bold);
@@ -63,7 +59,14 @@
   line-height: var(--text-body-sm-leading);
 }
 
-.text a::after {
+.action {
+  margin-top: var(--space-8);
+  font-size: var(--text-body-sm-size);
+  font-weight: var(--weight-bold);
+  line-height: var(--text-body-sm-leading);
+}
+
+.action a::after {
   content: "";
   position: absolute;
   inset: 0;

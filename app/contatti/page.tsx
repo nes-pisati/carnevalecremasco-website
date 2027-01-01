@@ -132,7 +132,7 @@ export default async function ContattiPage() {
       <Section end aria-labelledby="argomenti-title">
         <SectionHeader
           titleId="argomenti-title"
-          title="Contatti per argomento"
+          title="Ulteriori Contatti"
           subtitle="Scegli il referente giusto per la tua domanda"
         />
         <ul role="list" className={styles.grid}>

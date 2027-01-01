@@ -1,10 +1,7 @@
-.index {
-  overflow-x: auto;
-  padding-bottom: var(--space-6);
-}
-
 .list {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-8);
 }
 
@@ -41,11 +38,8 @@
 }
 
 @media (min-width: 901px) {
-  .index {
-    overflow-x: visible;
-  }
-
   .list {
+    flex-direction: row;
     flex-wrap: wrap;
   }
 }

@@ -188,11 +188,18 @@ export default async function InformazioniPage() {
             </ParkCard>
           </li>
           <li className={styles.cell}>
-            <ParkCard color="raised" icon="camper" eyebrow="Camper" name="Raduno camperisti">
-              Sosta e programma con il {CAMPER_CLUB}.{" "}
-              <Link href={withAnchor(routes.programma, programmaSections.camperisti)}>
-                Vai al raduno<span aria-hidden="true">{" →"}</span>
-              </Link>
+            <ParkCard
+              color="raised"
+              icon="camper"
+              eyebrow="Camper"
+              name="Raduno camperisti"
+              action={
+                <Link href={withAnchor(routes.programma, programmaSections.camperisti)}>
+                  Vai al raduno<span aria-hidden="true">{" →"}</span>
+                </Link>
+              }
+            >
+              Sosta e programma con il {CAMPER_CLUB}.
             </ParkCard>
           </li>
         </ul>
