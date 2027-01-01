@@ -32,6 +32,16 @@ export const metadata: Metadata = {
   title: { template: TITLE_TEMPLATE, default: SITE_NAME },
   description: "Il sito ufficiale del Carnevale Cremasco di Crema.",
   applicationName: SITE_NAME,
+  appleWebApp: { title: SITE_NAME },
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
   twitter: { card: "summary_large_image" },
 };
 
