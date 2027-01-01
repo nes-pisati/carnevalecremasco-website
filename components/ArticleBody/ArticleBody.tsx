@@ -4,11 +4,11 @@ import { CaptionedPhoto } from "@/components/CaptionedPhoto/CaptionedPhoto";
 import { Container } from "@/components/Container/Container";
 import { Quote } from "@/components/Quote/Quote";
 import type { ArticleBlock } from "@/lib/wp/types";
-import { EditionGalleryBlock, FloatRankingBlock } from "./EditionBlocks";
+import { FloatRankingBlock } from "./EditionBlocks";
 import { ArticleGallery } from "./ArticleGallery";
 import styles from "./ArticleBody.module.css";
 
-type WideBlock = Extract<ArticleBlock, { type: "floatRanking" | "editionGallery" }>;
+type WideBlock = Extract<ArticleBlock, { type: "floatRanking" }>;
 type ProseBlock = Exclude<ArticleBlock, WideBlock>;
 
 type Segment = { kind: "prose"; blocks: ProseBlock[] } | { kind: "wide"; block: WideBlock };
@@ -16,7 +16,7 @@ type Segment = { kind: "prose"; blocks: ProseBlock[] } | { kind: "wide"; block: 
 const PROSE_PHOTO_SIZES = "(min-width: 901px) 760px, 100vw";
 
 function isWideBlock(block: ArticleBlock): block is WideBlock {
-  return block.type === "floatRanking" || block.type === "editionGallery";
+  return block.type === "floatRanking";
 }
 
 function toSegments(blocks: ArticleBlock[]): Segment[] {
@@ -51,6 +51,8 @@ function ProseBlockView({ block, isIntro }: { block: ProseBlock; isIntro: boolea
           dangerouslySetInnerHTML={{ __html: block.html }}
         />
       );
+    case "lead":
+      return <p className={`${styles.paragraph} ${styles.intro}`}>{block.text}</p>;
     case "heading":
       return <h2 className={styles.heading}>{block.text}</h2>;
     case "quote":
@@ -86,12 +88,7 @@ function ProseBlockView({ block, isIntro }: { block: ProseBlock; isIntro: boolea
 }
 
 function WideBlockView({ block }: { block: WideBlock }) {
-  switch (block.type) {
-    case "floatRanking":
-      return <FloatRankingBlock editionYear={block.editionYear} />;
-    case "editionGallery":
-      return <EditionGalleryBlock editionYear={block.editionYear} />;
-  }
+  return <FloatRankingBlock editionYear={block.editionYear} />;
 }
 
 type ArticleBodyProps = {

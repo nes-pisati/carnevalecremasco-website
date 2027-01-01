@@ -17,10 +17,6 @@ type LightboxProps = {
   onClose: () => void;
 };
 
-function photoMeta(photo: GalleryPhoto, credit: string | null): string {
-  return [photo.eventLabel, credit && `Foto di ${credit}`].filter(Boolean).join(" · ");
-}
-
 export function Lightbox({ photos, credit, index, onIndexChange, onClose }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchStartX = useRef<number | null>(null);
@@ -62,7 +58,7 @@ export function Lightbox({ photos, credit, index, onIndexChange, onClose }: Ligh
     if (Math.abs(distance) >= SWIPE_THRESHOLD) step(distance < 0 ? 1 : -1);
   }
 
-  const meta = photo ? photoMeta(photo, credit) : "";
+  const meta = photo && credit ? `Foto di ${credit}` : "";
 
   return (
     <dialog

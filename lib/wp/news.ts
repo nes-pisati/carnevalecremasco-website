@@ -1,4 +1,5 @@
-import { newsMock } from "./mock/news";
+import { fetchAll, memoize } from "./client";
+import { toArticle, type WpPost } from "./newsMapper";
 import type { NewsArticle, NewsSummary, PartialDate } from "./types";
 
 export { newsTagLabels, newsTags } from "./newsTags";
@@ -8,8 +9,14 @@ function dateSortKey(date: PartialDate | null): number {
   return date.year * 10000 + date.month * 100 + (date.day ?? 0);
 }
 
+const loadNews = memoize(async () =>
+  (await fetchAll<WpPost>("posts"))
+    .map(toArticle)
+    .sort((a, b) => dateSortKey(b.date) - dateSortKey(a.date)),
+);
+
 export async function getNews(): Promise<NewsArticle[]> {
-  return [...newsMock].sort((a, b) => dateSortKey(b.date) - dateSortKey(a.date));
+  return [...(await loadNews())];
 }
 
 function toSummary(article: NewsArticle): NewsSummary {
@@ -19,24 +26,21 @@ function toSummary(article: NewsArticle): NewsSummary {
 }
 
 export async function getNewsSummaries(): Promise<NewsSummary[]> {
-  const news = await getNews();
-  return news.map(toSummary);
+  return (await loadNews()).map(toSummary);
 }
 
 export async function getLatestNews(count: number): Promise<NewsArticle[]> {
-  const news = await getNews();
-  return news.slice(0, count);
+  return (await loadNews()).slice(0, count);
 }
 
 export async function getNewsArticle(slug: string): Promise<NewsArticle | null> {
-  return newsMock.find((article) => article.slug === slug) ?? null;
+  return (await loadNews()).find((article) => article.slug === slug) ?? null;
 }
 
 export async function getNewsSlugs(): Promise<string[]> {
-  return newsMock.map((article) => article.slug);
+  return (await loadNews()).map((article) => article.slug);
 }
 
 export async function getOtherNews(slug: string, count: number): Promise<NewsArticle[]> {
-  const news = await getNews();
-  return news.filter((article) => article.slug !== slug).slice(0, count);
+  return (await loadNews()).filter((article) => article.slug !== slug).slice(0, count);
 }

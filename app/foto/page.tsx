@@ -6,7 +6,7 @@ import { Section } from "@/components/Section/Section";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { fotoSections, routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { getGalleries } from "@/lib/wp/galleries";
+import { getGallery } from "@/lib/wp/galleries";
 import { getSiteSettings } from "@/lib/wp/site";
 import styles from "./page.module.css";
 
@@ -20,8 +20,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function FotoPage() {
-  const [galleries, site] = await Promise.all([getGalleries(), getSiteSettings()]);
-  const gallery = galleries.find((item) => item.editionYear !== null && item.photos.length > 0);
+  const [gallery, site] = await Promise.all([getGallery(), getSiteSettings()]);
 
   return (
     <>
@@ -31,7 +30,7 @@ export default async function FotoPage() {
         lead="Le immagini più belle delle sfilate: carri, maschere, bande e il pubblico delle domeniche di Carnevale."
       />
 
-      {gallery && (
+      {gallery && gallery.photos.length > 0 && (
         <Section id={fotoSections.foto} aria-labelledby="foto-title" className={styles.gallery}>
           <Gallery
             titleId="foto-title"

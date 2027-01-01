@@ -83,16 +83,14 @@ export type Float = {
 
 export type GalleryPhoto = Photo & {
   title: string;
-  eventLabel: string | null;
-  isFeatured: boolean;
 };
 
 export type Gallery = {
   slug: string;
   title: string;
-  editionYear: number | null;
   credit: string | null;
   photos: GalleryPhoto[];
+  featured: GalleryPhoto[];
 };
 
 export type AgreementCategory = "food" | "lodging";
@@ -117,6 +115,7 @@ export type NewsTag = "news" | "eventi" | "progetti";
 
 export type ArticleBlock =
   | { type: "paragraph"; html: string }
+  | { type: "lead"; text: string }
   | { type: "heading"; text: string }
   | { type: "quote"; text: string; citation: string | null }
   | {
@@ -128,8 +127,7 @@ export type ArticleBlock =
     }
   | { type: "gallery"; title: string; credit: string | null; photos: Photo[] }
   | { type: "image"; photo: Photo; caption: string | null; credit: string | null }
-  | { type: "floatRanking"; editionYear: number }
-  | { type: "editionGallery"; editionYear: number };
+  | { type: "floatRanking"; editionYear: number };
 
 export type NewsArticle = {
   slug: string;
